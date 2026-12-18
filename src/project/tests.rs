@@ -82,5 +82,5 @@ fn returns_project_id() {
 #[test]
 fn returns_project_creation_timestamp() {
     let project = Project::new("GATE 2027").unwrap();
-    assert!(project.created_at() <= Utc::now());
+    assert!(*project.created_at() <= Utc::now());
 }

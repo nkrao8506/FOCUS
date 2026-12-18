@@ -46,12 +46,12 @@ impl Project {
         self.id
     }
 
-    pub fn created_at(&self) -> DateTime<Utc> {
-        self.created_at
+    pub fn created_at(&self) -> &DateTime<Utc> {
+        &self.created_at
     }
 
-    pub fn archived_at(&self) -> Option<DateTime<Utc>> {
-        self.archived_at
+    pub fn archived_at(&self) -> Option<&DateTime<Utc>> {
+        self.archived_at.as_ref()
     }
 }
 
