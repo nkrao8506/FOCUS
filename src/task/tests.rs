@@ -4,14 +4,14 @@ use uuid::Uuid;
 
 #[test]
 fn creates_task_with_normalized_title_and_initial_values() {
-    let project_id = Uuid::new_v4();
+    let category_id = Uuid::new_v4();
     let before = Utc::now();
 
-    let task = Task::new(project_id, "  Write Tests  ", Some("Add focused coverage")).unwrap();
+    let task = Task::new(category_id, "  Write Tests  ", Some("Add focused coverage")).unwrap();
 
     let after = Utc::now();
     assert!(!task.id().is_nil());
-    assert_eq!(task.project_id(), project_id);
+    assert_eq!(task.category_id(), category_id);
     assert_eq!(task.title(), "Write Tests");
     assert_eq!(task.description(), Some("Add focused coverage"));
     assert!(*task.created_at() >= before);

@@ -84,3 +84,29 @@ fn returns_project_creation_timestamp() {
     let project = Project::new("GATE 2027").unwrap();
     assert!(*project.created_at() <= Utc::now());
 }
+
+#[test]
+fn new_projects_default_to_medium_priority() {
+    let project = Project::new("Focus").unwrap();
+
+    assert_eq!(project.priority(), ProjectPriority::Medium);
+}
+
+#[test]
+fn project_priority_can_be_changed() {
+    let mut project = Project::new("Focus").unwrap();
+
+    project.set_priority(ProjectPriority::Critical);
+
+    assert_eq!(project.priority(), ProjectPriority::Critical);
+}
+
+#[test]
+fn archiving_preserves_project_priority() {
+    let mut project = Project::new("Focus").unwrap();
+    project.set_priority(ProjectPriority::High);
+
+    project.archive().unwrap();
+
+    assert_eq!(project.priority(), ProjectPriority::High);
+}

@@ -1,8 +1,6 @@
-mod project;
-mod project_service;
-mod task;
-mod task_service;
-
 fn main() {
-    println!("FOCUS!");
+    if let Err(error) = focus::cli::run() {
+        eprintln!("focus: {error}");
+        std::process::exit(1);
+    }
 }

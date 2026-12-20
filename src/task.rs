@@ -4,7 +4,7 @@ use uuid::Uuid;
 #[derive(Debug)]
 pub struct Task {
     id: Uuid,
-    project_id: Uuid,
+    category_id: Uuid,
     title: String,
     description: Option<String>,
     created_at: DateTime<Utc>,
@@ -25,8 +25,26 @@ pub enum TaskError {
 }
 
 impl Task {
+    pub(crate) fn from_persistence(
+        id: Uuid,
+        category_id: Uuid,
+        title: String,
+        description: Option<String>,
+        created_at: DateTime<Utc>,
+        events: Vec<TaskEvent>,
+    ) -> Self {
+        Self {
+            id,
+            category_id,
+            title,
+            description,
+            created_at,
+            events,
+        }
+    }
+
     pub fn new(
-        project_id: Uuid,
+        category_id: Uuid,
         title: &str,
         description: Option<&str>,
     ) -> Result<Self, TaskError> {
@@ -37,7 +55,7 @@ impl Task {
 
         Ok(Self {
             id: Uuid::new_v4(),
-            project_id,
+            category_id,
             title: title.to_string(),
             description: description.map(str::to_string),
             created_at: Utc::now(),
@@ -86,8 +104,8 @@ impl Task {
         self.id
     }
 
-    pub fn project_id(&self) -> Uuid {
-        self.project_id
+    pub fn category_id(&self) -> Uuid {
+        self.category_id
     }
 
     pub fn title(&self) -> &str {
